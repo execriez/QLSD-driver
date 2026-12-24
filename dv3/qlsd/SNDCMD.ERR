@@ -1,0 +1,15 @@
+Quanta V1.06    GST 68000 Macro Assembler        DEV8_DV3_QLSD_SNDCMD_asm                        16:29 Thursday  24/12/26   Page   1
+
+
+
+
+  59 01 00000030 70FF         	moveq	#$ff,d0 		; wait for $ff
+                                     |
+**** WARNING 55 -- line   59 -    0 - value will be sign extended to 32 bits
+  84 01 0000004C 70FE         	moveq	#$fe,d0
+                                     |
+**** WARNING 55 -- line   84 -   59 - value will be sign extended to 32 bits
+****** TOTAL ERRORS    0 (line    0)
+**** TOTAL WARNINGS    2 (line   84)
+       memory usage   46 kbytes
+

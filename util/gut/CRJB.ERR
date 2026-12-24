@@ -1,0 +1,12 @@
+Quanta V1.06    GST 68000 Macro Assembler        DEV8_UTIL_GUT_CRJB_asm                          16:30 Thursday  24/12/26   Page   1
+
+
+
+
+  87 01 00000010 6600007E     	bne   uex_exit		      ; failed (file will be closed already)
+                                     |
+**** WARNING 57 -- line   87 -    0 - branch could be short
+****** TOTAL ERRORS    0 (line    0)
+**** TOTAL WARNINGS    1 (line   87)
+       memory usage   21 kbytes
+

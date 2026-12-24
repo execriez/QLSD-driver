@@ -1,0 +1,12 @@
+Quanta V1.06    GST 68000 Macro Assembler        DEV8_DV3_QW1_CHECK_asm                          16:32 Thursday  24/12/26   Page   1
+
+
+
+
+ 144 01 000000F0 6F000058     	ble	qck_bad 		; huh?
+                                   |
+**** WARNING 57 -- line  144 -    0 - branch could be short
+****** TOTAL ERRORS    0 (line    0)
+**** TOTAL WARNINGS    1 (line  144)
+       memory usage   44 kbytes
+

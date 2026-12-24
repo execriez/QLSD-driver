@@ -1,0 +1,52 @@
+; (Fake) Multi IO chip keys for Amiga A1200
+        nolist
+
+;+++
+; ISA-LIKE ADDRESSING SCHEME FOR HARD DISK ACCESS
+;
+; 8 bit I/O is addressed at
+; IO_BASE+IO_8BIT+port<<IO_PORT+register<<IO_REG
+;
+; 16 bit I/O is addressed at
+; IO_BASE+IO_16BIT+port<<IO_PORT+register<<IO_REG
+;---
+
+IO_PORT		EQU 3
+IO_REG		EQU 2
+IO_8BIT		EQU 2
+IO_16BIT 	EQU 0
+IO_L_ENDIAN	EQU 1			; =1 if data is presented as little endian in h/w
+IO_ALT_PORT	EQU $200		; offset from IDE base to alternate base
+IO_ALT_REG	EQU $6			; alternate status/control register
+IO_BASE		EQU $00DA0000-$1f0<<IO_PORT
+
+;+++
+; Translate all the above into something SMSQE understands
+;---
+
+QHW_L_ENDIAN	equ	IO_L_ENDIAN
+
+QHW_IO	equ	IO_BASE+IO_8BIT         ; IO address space (byte)
+QHW_IOw	equ	IO_BASE+IO_16BIT        ; IO address space (word)
+
+MIO_s   equ     IO_REG                  ; Multi IO register address shift
+
+COM1    equ     QHW_IO+$3f8<<IO_PORT
+COM2    equ     QHW_IO+$2f8<<IO_PORT
+COM3    equ     QHW_IO+$3e8<<IO_PORT
+COM4    equ     QHW_IO+$2e8<<IO_PORT
+LPT1    equ     QHW_IO+$378<<IO_PORT
+LPT2    equ     QHW_IO+$278<<IO_PORT
+LPT3    equ     QHW_IO+$3bc<<IO_PORT
+FDC     equ     QHW_IO+$3f0<<IO_PORT
+IDE0    equ     QHW_IO+$1f0<<IO_PORT
+IDE1    equ     QHW_IO+$170<<IO_PORT
+IDE0A   equ     IDE0+IO_ALT_PORT<<IO_PORT+IO_ALT_REG<<IO_REG
+IDE1A   equ     IDE1+IO_ALT_PORT<<IO_PORT+IO_ALT_REG<<IO_REG
+
+Q40IO   equ     QHW_IO			; SMSQE kinda assume we are a Q40 if we are IDE
+Q40IOw  equ     QHW_IOw
+
+        include 'dev8_keys_multiIO'
+
+        list

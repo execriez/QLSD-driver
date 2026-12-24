@@ -1,0 +1,15 @@
+Quanta V1.06    GST 68000 Macro Assembler        DEV8_DV3_QLF_DRNAME_asm                         16:29 Thursday  24/12/26   Page   1
+
+
+
+
+ 129 01 0000009C 6000FF80     	bra.l	qdn_dloop
+                                     |
+**** WARNING 57 -- line  129 -    0 - branch could be short
+ 135 01 000000A6 6000FF86     	bra.l	qdn_eloop
+                                     |
+**** WARNING 57 -- line  135 -  129 - branch could be short
+****** TOTAL ERRORS    0 (line    0)
+**** TOTAL WARNINGS    2 (line  135)
+       memory usage   53 kbytes
+

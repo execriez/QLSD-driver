@@ -1,0 +1,12 @@
+Quanta V1.06    GST 68000 Macro Assembler        DEV8_DV3_QLSD_HW_Q68_IO_asm                     16:32 Thursday  24/12/26   Page   1
+
+
+
+
+ 542 01 00000292 70FD         	moveq	#$fd,d0			; ... yes, send Stop Tran token: 0xFD
+                                     |
+**** WARNING 55 -- line  542 -    0 - value will be sign extended to 32 bits
+****** TOTAL ERRORS    0 (line    0)
+**** TOTAL WARNINGS    1 (line  542)
+       memory usage   78 kbytes
+
