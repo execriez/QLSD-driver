@@ -8,8 +8,6 @@
 ;
 ; 2018-06-07  1.01  Added new qlsd_* vectors (MK)
 ; 2018-07-18  1.02  New default filenames for WIN1..8 (MK)
-; 2026-11-20  1.03  changed 'check qlsd_check' to 'check hd_check' - as it failed to check during init (MS)
-
 
 	section dv3
 
@@ -28,9 +26,6 @@
 	xref	qlsd_1sec
 	xref.l	qlsd_vers
 	xref	norm_nm
-
-	xref	gu_fopen
-	xref	gu_fclos
 
 	include 'dev8_dv3_qlsd_keys'
 	include 'dev8_dv3_mac'
@@ -55,12 +50,6 @@ win_init
 
 	jsr	qlsd_1sec		; calibrate timing
 	move.l	d0,hdl_1sec(a3) 	; and remember it
-
-; Copy the drive->card mappings
-	lea	hdl_unit(a3),a1
-	lea	qsd_crd,a0
-	move.l	(a0)+,(a1)+
-	move.l	(a0)+,(a1)+
 
 ; Normalize the configured names into our working copy
 	lea	qsd_cf1+2,a0		; point first drive name
@@ -110,9 +99,11 @@ hd_table
 
 ; each preset costs 12 bytes
 ;	 preset_b	 hdl_remd,1,1,1,1,1,1,1,1
-;	 preset_b	 hdl_unit,1,2,1,2,1,2,1,2
 ;	 preset_b	 hdl_part,$ff,$ff,$ff,$ff,$ff,$ff,$ff,$ff
 
+; Card numbers
+qsd_crd equ *+4 	; So we can directly configure the presets here
+	preset_b	hdl_unit,1,2,1,1,1,1,1,1
 	preset_v	hdl_rsint,hd_rsint
 	preset_v	hdl_wsint,hd_wsint
 	preset_v	hdl_ckrdy,hd_ckrdy
@@ -128,9 +119,6 @@ hd_table
 	preset_v	qlsd_inicard,inicrd
 
 	link_end	hdl_buff
-
-; Card numbers
-qsd_crd dc.b	1,2,1,1,1,1,1,1
 
 ; Configured names. Spacing must be 16 bytes
 qsd_cf1 dc.w	13,7,'QXL.WIN',0,0

@@ -45,7 +45,9 @@
 ;
 ; 1.10	Fixed D1 return of iof.rhdr (introduced in 1.09)
 ;
-; 1.11	Added support for multiple hardware platforms
+; 1.11	Support for QL-SD v3 ROM external module
+;	Added ROM_SWITCH command for QL-SD ROM to switch OS
+;	Implemented real BOOT device for auto-boot (instead of renaming to MDV)
 
 qlsd_vers equ  '1.11'
 

@@ -14,5 +14,14 @@ SMSQ/E is an operating system originally developed by Tony Tebby in the 1990s. I
 
 The latest SMSQ/E source code is available from the official SMSQ/E [website](https://www.wlenerz.com/smsqe/index.php).
 
+## History:
 
+24 DEC 2026
+
+* QLSD driver 1.11 extended support release 1
+
+28 DEC 2026
+
+* Merged Marcel's most recent sources which removes redundant code. 
+* No real functionality change, just  smaller binaries when built.
 

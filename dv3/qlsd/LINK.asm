@@ -12,7 +12,7 @@
 	xref	dv3_chname
 
 	xref	cinvi
-	xref	gu_thzlk
+;;;	   xref    gu_thzlk
 	xref	gu_achpp
 	xref	gu_rchp
 
@@ -102,31 +102,32 @@ d3l_addr
 	bsr.l	d3l_svec
 
 ; now the Thing!!
+; ... actually, we don't have a thing, save a few bytes here
+	addq.l	#4,a5			 ; skip thing pointer
+;;;	   move.l  (a5)+,d0		    ; is there a thing?
+;;;	   beq.s   d3l_nthg
+;;;	   lea	   -2(a5,d0.w),a1	    ; the thing
+;;;	   move.l  a1,ddl_thadd(a3)
 
-	move.l	(a5)+,d0		 ; is there a thing?
-	beq.s	d3l_nthg
-	lea	-2(a5,d0.w),a1		 ; the thing
-	move.l	a1,ddl_thadd(a3)
+;;;	   moveq   #0,d1
+;;;	   move.b  ddl_rev(a3),d1	    ; convert version number to chars
+;;;	   divu    #10,d1
+;;;	   swap    d1
+;;;	   lsl.w   #8,d1
+;;;	   lsr.l   #8,d1
+;;;	   add.l   #'3.00',d1
+;;;	   lea	   ddl_thverid(a3),a0	    ; version ID
+;;;	   move.l  d1,(a0)+
 
-	moveq	#0,d1
-	move.b	ddl_rev(a3),d1		 ; convert version number to chars
-	divu	#10,d1
-	swap	d1
-	lsl.w	#8,d1
-	lsr.l	#8,d1
-	add.l	#'3.00',d1
-	lea	ddl_thverid(a3),a0	 ; version ID
-	move.l	d1,(a0)+
-
-	swap	d0			 ; now the name
-	lea	-4(a5,d0.w),a1
-	move.w	(a1)+,d0
-	move.w	d0,(a0)+		 ; name length
-	bra.s	d3l_tnle
-d3l_tnlp
-	move.b	(a1)+,(a0)+
-d3l_tnle
-	dbra	d0,d3l_tnlp
+;;;	   swap    d0			    ; now the name
+;;;	   lea	   -4(a5,d0.w),a1
+;;;	   move.w  (a1)+,d0
+;;;	   move.w  d0,(a0)+		    ; name length
+;;;	   bra.s   d3l_tnle
+;;;d3l_tnlp
+;;;	   move.b  (a1)+,(a0)+
+;;;d3l_tnle
+;;;	   dbra    d0,d3l_tnlp
 
 d3l_nthg
 	move.l	(a5)+,d4		 ; the master
@@ -155,14 +156,14 @@ d3l_prle
 ; Now that the linkage block has been completely set up, we can link everything.
 
 d3l_link
-	tst.l	ddl_thadd(a3)		 ; any thing?
-	beq.s	d3l_lsrv		 ; ... no
+;;;	   tst.l   ddl_thadd(a3)	    ; any thing?
+;;;	   beq.s   d3l_lsrv		    ; ... no
 
 ; ********************** possibly here
 
-	lea	ddl_thing(a3),a0	 ; thing
-	jsr	gu_thzlk		 ; zap and link
-	bne.l	d3l_oops		 ; exit, releasing block
+;;;	   lea	   ddl_thing(a3),a0	    ; thing
+;;;	   jsr	   gu_thzlk		    ; zap and link
+;;;	   bne.l   d3l_oops		    ; exit, releasing block
 
 ; ********************** or possibly here, we need special zap code
 ; ********************************

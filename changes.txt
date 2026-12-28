@@ -4,7 +4,7 @@ Version  changed		       of file	changes made
 
 This repo
 
-    QLSD ADDITIONAL HARDWARE SUPPORT (work in progress) (MS)
+    QLSD ADDITIONAL HARDWARE SUPPORT v1.11 (work in progress) (MS)
 	keys_multiIO				Added ide.srst (software reset) definition
 	keys_q40_multiIO			Added an ISA-like abstraction layer to simplify IDE hardware definitions across multiple platforms.
 	keys_qub_multiIO			new. QubIDE multi-io defs
@@ -22,30 +22,18 @@ This repo
 	dv3_qlsd_hw_a4k_io_asm		1.00	new. Amiga A4000 physical io routines
 	dv3_qlsd_hw_q40_io_asm		1.00	new. Q40 physical io routines
 	dv3_qlsd_hw_q68_io_asm		1.04	new. Q68 physical io routines
-	dv3_qlsd_version_asm			changed qlsd_vers to '1.11'
 	dv3_qlsd_banner_asm			changed date to '2026'
-	dv3_qlsd_win_init_asm		1.03	changed 'check qlsd_check' to 'check hd_check' - as qlsd_check no longer included (MS)
-						Adds 180 bytes making the official rom bigger than 16096 bytes - too big for the QLSD h/w.
-
 	util_gut_MKJBL.asm			changed include 'dev8_keys_con' to 'dev8_keys_con_'
 	util_gut_MKCHL.asm			changed include 'dev8_keys_con' to 'dev8_keys_con_'
 
 
-	NOTE:
 
-	Version 3.43 removed reference to dv3_qlsd_hd_check_rel as it seemed no longer necessary since
-	the driver made use of a new 'boot' device and was no longer renaming 'mdv'.
-
-	However, qlsd_hd_check also doubled up as hd_check (the routine jumps to hd_check when complete). 
-	hd_check is responsible for checking the drive and setting the sector offset for a .WIN image.
-
-	The result of the 3.43 change is that hd_check is never called, so the driver no longer supports
-	 .WIN images within a FAT partition. I'm unsure if there are other features missing.
-
-	Changing 'check qlsd_check' to 'check hd_check' in dv3_qlsd_win_init_asm re-enables support for images
-	within a FAT partition - but adds 180 bytes, making the QLSD rom bigger than 16096 bytes - too big for the H/W
-
-	What to do!!!
+    QLSD IMPROVEMENTS v1.11 (MK)
+	dv3_qlsd_link.asm		1.03	removed unnecessary thing code
+	dv3_qlsd_version_asm			changed qlsd_vers to '1.11'
+	dv3_qlsd_win_init_asm		1.03	changed 'check qlsd_check' to 'check hd_check'
+						Removed copying the drive->card mappings at init
+						drive->card mappings can be directly configured via presets
 
 3.43
 
